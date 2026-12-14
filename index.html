@@ -239,7 +239,7 @@
   .outcome {
     margin-top: 10px;
     font-size: 12.5px;
-    color: var(--accent-dim);
+    color: #e6893c;
     letter-spacing: 0.02em;
   }
 
@@ -313,6 +313,24 @@
     .panel { padding: 26px 18px; }
     .dialrow { gap: 18px; }
   }
+
+  @keyframes revealUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * { animation: revealUp 0.55s ease both; }
+  .hero > *:nth-child(1) { animation-delay: 0s; }
+  .hero > *:nth-child(2) { animation-delay: 0.08s; }
+  .hero > *:nth-child(3) { animation-delay: 0.16s; }
+  .hero > *:nth-child(4) { animation-delay: 0.24s; }
+  .hero > *:nth-child(5) { animation-delay: 0.32s; }
+  .hero > *:nth-child(6) { animation-delay: 0.4s; }
+  .hero > *:nth-child(7) { animation-delay: 0.48s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero > * { animation: none; }
+  }
 </style>
 </head>
 <body>
@@ -324,7 +342,7 @@
     <h1>Jaiharshan</h1>
     <div class="meta">
       ROLE: <b>Security Engineer — AI/ML Specialist</b><br>
-      CLEARANCE: <b>Final-Year</b>&nbsp;&nbsp;LOCATION: <b>Chennai, India</b>
+      STATUS: <b>Final-Year Student, Class of 2027</b>&nbsp;&nbsp;LOCATION: <b>Chennai, India</b>
     </div>
 
     <div class="hazard"></div>
@@ -402,7 +420,7 @@
   </section>
 
   <section class="panel" id="loadout">
-    <h2>Loadout</h2>
+    <h2>Capabilities</h2>
 
     <div class="slot">
       <div class="slabel">LANGUAGES</div>
@@ -439,10 +457,22 @@
       <a href="https://github.com/Jaiharshan" target="_blank" rel="noopener">github.com/Jaiharshan</a>
       <a href="https://www.linkedin.com/in/jai-harshan/" target="_blank" rel="noopener">linkedin.com/in/jai-harshan</a>
     </div>
-    <div class="foot-note">JAIHARSHAN.GITHUB.IO</div>
+    <div class="foot-note">JAIHARSHAN.GITHUB.IO &nbsp;·&nbsp; LOCAL TIME <span id="clock">--:--:--</span></div>
   </footer>
 
 </div>
+
+<script>
+  (function () {
+    var clockEl = document.getElementById('clock');
+    if (!clockEl) return;
+    function tick() {
+      clockEl.textContent = new Date().toLocaleTimeString([], { hour12: false });
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
 
 </body>
 </html>
