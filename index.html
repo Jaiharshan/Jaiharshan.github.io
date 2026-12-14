@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jaiharshan — Security engineering &amp; applied AI</title>
-<meta name="description" content="Jaiharshan — B.Tech AI &amp; Data Science student building security systems and applied AI/ML projects.">
+<meta name="description" content="Jaiharshan — B.Tech AI &amp; Data Science student working in security engineering: penetration testing, continuous authentication, and applied ML.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -132,6 +132,7 @@
   .hero .links {
     margin-top: 30px;
     display: flex;
+    flex-wrap: wrap;
     gap: 22px;
   }
 
@@ -160,7 +161,7 @@
 
   #about p + p { margin-top: 16px; }
 
-  .project {
+  .entry {
     padding: 26px 0;
     border-top: 1px solid var(--line);
     display: grid;
@@ -168,18 +169,18 @@
     gap: 24px;
   }
 
-  .project:first-child { border-top: none; padding-top: 0; }
+  .entry:first-child { border-top: none; padding-top: 0; }
 
-  .project .name {
+  .entry .name {
     font-family: "Archivo", sans-serif;
     font-weight: 700;
     font-size: 19px;
   }
 
-  .project .name a { text-decoration: none; }
-  .project .name a:hover { color: var(--accent); }
+  .entry .name a { text-decoration: none; }
+  .entry .name a:hover { color: var(--accent); }
 
-  .project .status {
+  .entry .meta {
     display: block;
     font-family: "IBM Plex Mono", monospace;
     font-size: 12px;
@@ -187,29 +188,89 @@
     margin-top: 8px;
   }
 
-  .project .desc {
+  .entry .desc {
     color: var(--text-dim);
     font-size: 15.5px;
     max-width: 56ch;
   }
 
-  .project .stack {
+  .entry .stack {
     margin-top: 12px;
     font-family: "IBM Plex Mono", monospace;
     font-size: 12.5px;
     color: var(--accent-dim);
   }
 
-  .project .stack span:not(:last-child)::after {
+  .entry .stack span:not(:last-child)::after {
     content: " / ";
     color: var(--line);
   }
 
   @media (max-width: 600px) {
-    .project {
+    .entry {
       grid-template-columns: 1fr;
       gap: 10px;
     }
+  }
+
+  .pub {
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .pub:first-child { border-top: none; padding-top: 0; }
+
+  .pub .ptitle {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+  }
+
+  .pub .pvenue {
+    color: var(--text-dim);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  .skillrow {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .skillrow:first-child { border-top: none; padding-top: 0; }
+
+  .skillrow .label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .skillrow .value {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13.5px;
+    color: var(--accent-dim);
+    line-height: 1.7;
+  }
+
+  .skillrow .value span:not(:last-child)::after {
+    content: " / ";
+    color: var(--line);
+  }
+
+  @media (max-width: 600px) {
+    .skillrow {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+
+  #certs p {
+    max-width: 62ch;
+    color: var(--text-dim);
+    font-size: 15.5px;
   }
 
   .edu .when {
@@ -264,6 +325,7 @@
 <header class="top">
   <div class="mark">Jaiharshan</div>
   <nav>
+    <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -277,10 +339,11 @@
   <section class="hero" style="border-top:none; padding-top:20px;">
     <h1>Jaiharshan</h1>
     <div class="role">B.Tech AI &amp; Data Science · Panimalar Engineering College, Chennai</div>
-    <p class="lede">I build systems that watch, verify, and respond — continuous-authentication models for banking logins, a self-healing SOC, a runtime firewall for AI agents, and whatever embedded project is on the bench that week.</p>
+    <p class="lede">I build and break security systems — a continuous-authentication engine for banking logins, a self-healing SOC trained on live intrusion data, and real penetration tests for clients across mobile and web apps.</p>
     <div class="links">
       <a href="https://github.com/Jaiharshan" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="mailto:your.email@example.com">Email</a>
+      <a href="https://linkedin.com/in/jai-harshan-ba53b8291" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:jaiharshanwork@gmail.com">Email</a>
     </div>
   </section>
 </div>
@@ -288,8 +351,37 @@
 <section id="about">
   <div class="wrap">
     <h2>About</h2>
-    <p>Final-year AI &amp; Data Science student, graduating 2027, working mostly at the intersection of security and machine learning: risk scoring, threat detection, fraud analysis, and the infrastructure that monitors for all three. Most projects start the same way — something needs watching, so I build the thing that watches it.</p>
-    <p>Core tools are Python, Java, and React, with a growing interest in the systems and networking layer underneath the models. Long-term, aiming toward a PhD.</p>
+    <p>Final-year AI &amp; Data Science student with two completed internships — penetration testing for a Malaysia-based security firm, and full-stack development for an Indian software consultancy — plus two IEEE-presented research papers and a final-year project in banking security.</p>
+    <p>Core languages are Python, Java, and JavaScript, with a security toolkit spanning Burp Suite, Nmap, Metasploit, and mobile-app analysis tools like MobSF and Frida. Long-term, aiming toward a PhD.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+
+    <div class="entry">
+      <div>
+        <div class="name">Cybersecurity Intern</div>
+        <span class="meta">Cybertronium SDN BHD · Shah Alam, Malaysia · Mar 2026</span>
+      </div>
+      <div>
+        <div class="desc">Ran OSINT investigations and penetration tests across mobile and web applications, feeding findings into live client risk assessments. Completed five days of formal training and earned Cybertronium's internal Certified Penetration Tester credential.</div>
+        <div class="stack"><span>OSINT</span><span>Penetration Testing</span><span>Threat Modeling</span></div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div>
+        <div class="name">Web Application Development Intern</div>
+        <span class="meta">Tek Pyramid · Bengaluru · Feb–Apr 2025</span>
+      </div>
+      <div>
+        <div class="desc">Built responsive front-end features backed by Firebase for authentication and data storage. Took features through deployment and testing, debugging issues and following version-control workflows alongside the dev team.</div>
+        <div class="stack"><span>React.js</span><span>Firebase</span><span>HTML5/CSS3</span></div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -297,27 +389,47 @@
   <div class="wrap">
     <h2>Projects</h2>
 
-    <div class="project">
+    <div class="entry">
+      <div>
+        <div class="name">TrustGuard</div>
+      </div>
+      <div>
+        <div class="desc">Leading a 3-person team building a continuous session-risk scoring engine for banking login security — explainable and real-time, delivered across a 7th-semester Phase 1 and an 8th-semester full build. Final-year major project.</div>
+        <div class="stack"><span>Java</span><span>Python</span></div>
+      </div>
+    </div>
+
+    <div class="entry">
       <div>
         <div class="name"><a href="https://github.com/Jaiharshan/AI-Powered-Self-Healing-SOC" target="_blank" rel="noopener">Self-Healing SOC</a></div>
       </div>
       <div>
-        <div class="desc">A security operations center with ML-driven threat detection, network detection &amp; response, and automated remediation that closes the loop without waiting on a human.</div>
-        <div class="stack"><span>Python</span><span>Flask</span><span>ML</span></div>
+        <div class="desc">Trained a Random Forest classifier on the CICIDS2017 intrusion-detection dataset to automatically flag and respond to network threats in a self-healing SOC prototype.</div>
+        <div class="stack"><span>Python</span><span>Flask</span><span>Scikit-learn</span></div>
       </div>
     </div>
 
-    <div class="project">
+    <div class="entry">
       <div>
-        <div class="name"><a href="https://github.com/Jaiharshan/AI-Powered-Cyber-Fraud-Detection" target="_blank" rel="noopener">Cyber Fraud Detection</a></div>
+        <div class="name"><a href="https://github.com/Jaiharshan/AI-Powered-Cyber-Fraud-Detection" target="_blank" rel="noopener">FraudShield Console</a></div>
       </div>
       <div>
-        <div class="desc">Phishing analysis, URL screening, and automated incident escalation in one SOC-style platform for catching fraud before it lands.</div>
-        <div class="stack"><span>Python</span><span>Streamlit</span><span>Scikit-learn</span></div>
+        <div class="desc">Real-time fraud detection combining a logistic regression + TF-IDF text model with rule-based scoring, surfaced through an interactive risk dashboard.</div>
+        <div class="stack"><span>Python</span><span>Logistic Regression</span><span>TF-IDF</span></div>
       </div>
     </div>
 
-    <div class="project">
+    <div class="entry">
+      <div>
+        <div class="name">DIY Security Multi-Tool</div>
+      </div>
+      <div>
+        <div class="desc">Designing and sourcing a power-bank-powered, multi-protocol wireless security testing tool — sub-GHz, RFID, NFC, IR, and iButton — entirely from India-available components.</div>
+        <div class="stack"><span>Sub-GHz</span><span>RFID</span><span>NFC</span><span>IR</span></div>
+      </div>
+    </div>
+
+    <div class="entry">
       <div>
         <div class="name"><a href="https://github.com/Jaiharshan/android-tv-cctv-overlay" target="_blank" rel="noopener">CamFloat</a></div>
       </div>
@@ -327,6 +439,57 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <h2>Research &amp; Publications</h2>
+
+    <div class="pub">
+      <div class="ptitle">Road Damage Classification using Deep Learning</div>
+      <div class="pvenue">Presented at an IEEE-supported international conference.</div>
+    </div>
+
+    <div class="pub">
+      <div class="ptitle">Leaf Disease Segmentation using ReLU-Activated U-Net</div>
+      <div class="pvenue">Presented at an IEEE conference.</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+
+    <div class="skillrow">
+      <div class="label">Languages</div>
+      <div class="value"><span>Python</span><span>Java</span><span>JavaScript</span><span>C</span></div>
+    </div>
+    <div class="skillrow">
+      <div class="label">Security tools</div>
+      <div class="value"><span>Burp Suite</span><span>Nmap</span><span>OWASP ZAP</span><span>SQLMap</span><span>Metasploit</span><span>Wireshark</span><span>Gobuster</span><span>Hydra</span><span>MobSF</span><span>ADB</span><span>Frida</span><span>APKTool</span></div>
+    </div>
+    <div class="skillrow">
+      <div class="label">Security domains</div>
+      <div class="value"><span>Penetration Testing</span><span>OSINT</span><span>Mobile App Security</span><span>Threat Modeling</span><span>Vulnerability Assessment</span></div>
+    </div>
+    <div class="skillrow">
+      <div class="label">Web &amp; cloud</div>
+      <div class="value"><span>React.js</span><span>Firebase</span><span>HTML5/CSS3</span><span>Oracle Cloud Infrastructure</span><span>FastAPI</span></div>
+    </div>
+    <div class="skillrow">
+      <div class="label">Operating systems</div>
+      <div class="value"><span>Linux (Kali, Ubuntu)</span><span>Windows</span><span>macOS</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <h2>Certifications</h2>
+    <p>Oracle Cloud Infrastructure — Data Science Professional, AI Foundations Associate, and Generative AI Professional. Certified Penetration Tester (Cybertronium). ServiceNow Micro-Certification.</p>
   </div>
 </section>
 
@@ -345,8 +508,9 @@
   <div class="wrap">
     <h2>Let's talk.</h2>
     <div class="contact-links">
-      <a href="mailto:your.email@example.com">your.email@example.com</a>
+      <a href="mailto:jaiharshanwork@gmail.com">jaiharshanwork@gmail.com</a>
       <a href="https://github.com/Jaiharshan" target="_blank" rel="noopener">github.com/Jaiharshan</a>
+      <a href="https://linkedin.com/in/jai-harshan-ba53b8291" target="_blank" rel="noopener">LinkedIn</a>
       <span style="color:var(--text-dim)">Chennai, India</span>
     </div>
     <div class="foot-note">Built with GitHub Pages.</div>
