@@ -7,17 +7,18 @@
 <meta name="description" content="Jaiharshan — B.Tech AI &amp; Data Science student working in security engineering: penetration testing, continuous authentication, and applied ML.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0e1a24;
-    --panel: #132432;
-    --line: #223544;
-    --text: #e8edf1;
-    --text-dim: #8ca0ae;
-    --accent: #e0963c;
-    --accent-dim: #6b5634;
-    --max: 760px;
+    --surround: #ded0ab;
+    --page: #f6f0df;
+    --page-edge: #e9dcba;
+    --ink: #2b2318;
+    --ink-dim: #6e6049;
+    --rule: #cdbb8d;
+    --ribbon: #7c2d2a;
+    --ribbon-dim: #93493f;
+    --max: 680px;
   }
 
   * { box-sizing: border-box; }
@@ -26,405 +27,412 @@
 
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "IBM Plex Sans", sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
+    background: var(--surround);
+    color: var(--ink);
+    font-family: "Source Serif 4", serif;
+    font-size: 18px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(43,35,24,0.035) 0px, rgba(43,35,24,0.035) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(90deg, rgba(43,35,24,0.02) 0px, transparent 1px, transparent 42px);
+    mix-blend-mode: multiply;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(30,22,10,0.10) 100%);
   }
 
   h1, h2, h3 {
-    font-family: "Archivo", sans-serif;
-    font-weight: 800;
-    letter-spacing: -0.01em;
+    font-family: "Fraunces", serif;
+    color: var(--ink);
     margin: 0;
   }
 
   a {
-    color: var(--text);
-    text-decoration-color: var(--line);
+    color: var(--ink);
+    text-decoration-color: var(--rule);
     text-underline-offset: 3px;
   }
 
-  a:hover { text-decoration-color: var(--accent); }
+  a:hover { text-decoration-color: var(--ribbon); }
 
-  a:focus-visible, button:focus-visible {
-    outline: 2px solid var(--accent);
+  a:focus-visible {
+    outline: 2px solid var(--ribbon);
     outline-offset: 3px;
   }
 
-  .wrap {
+  .page {
+    position: relative;
+    z-index: 1;
     max-width: var(--max);
-    margin: 0 auto;
-    padding: 0 24px;
+    margin: 48px auto;
+    padding: 72px 64px 56px;
+    background: var(--page);
+    box-shadow: 0 1px 1px var(--page-edge), 0 18px 46px rgba(30,22,10,0.22), 0 2px 0 rgba(255,255,255,0.3) inset;
+    border-radius: 2px;
   }
 
-  header.top {
-    padding: 28px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: var(--max);
-    margin: 0 auto;
+  @media (max-width: 640px) {
+    .page { margin: 16px auto; padding: 44px 26px 40px; }
   }
 
-  header.top .mark {
-    font-family: "Archivo", sans-serif;
+  .titlepage {
+    text-align: center;
+    padding-bottom: 44px;
+  }
+
+  .titlepage .name {
+    font-size: clamp(42px, 8vw, 58px);
     font-weight: 700;
-    font-size: 16px;
+    letter-spacing: -0.01em;
   }
 
-  header.top nav a {
-    font-size: 14px;
-    color: var(--text-dim);
-    margin-left: 20px;
-  }
-
-  .signal {
-    width: 100%;
-    height: 48px;
-    display: block;
-    margin: 8px 0 0;
-  }
-
-  .signal path {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-dasharray: 6 5;
-    animation: travel 7s linear infinite;
-  }
-
-  @keyframes travel {
-    to { stroke-dashoffset: -220; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .signal path { animation: none; }
-    html { scroll-behavior: auto; }
-  }
-
-  .hero {
-    padding: 36px 0 64px;
-  }
-
-  .hero h1 {
-    font-size: clamp(40px, 7vw, 60px);
-    line-height: 1.02;
-  }
-
-  .hero .role {
-    font-family: "IBM Plex Mono", monospace;
-    color: var(--accent);
-    font-size: 15px;
+  .titlepage .subtitle {
     margin-top: 14px;
-  }
-
-  .hero p.lede {
-    margin: 22px 0 0;
-    max-width: 58ch;
-    color: var(--text-dim);
-    font-size: 19px;
-  }
-
-  .hero .links {
-    margin-top: 30px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
-  }
-
-  .hero .links a {
-    font-size: 15px;
-    font-weight: 500;
-  }
-
-  section {
-    padding: 48px 0;
-    border-top: 1px solid var(--line);
-  }
-
-  section > .wrap > h2 {
-    font-size: 13px;
-    font-weight: 600;
-    font-family: "IBM Plex Mono", monospace;
-    color: var(--text-dim);
-    margin-bottom: 24px;
-  }
-
-  #about p {
-    max-width: 62ch;
+    font-style: italic;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.03em;
+    color: var(--ink-dim);
     font-size: 17px;
   }
 
-  #about p + p { margin-top: 16px; }
-
-  .entry {
-    padding: 26px 0;
-    border-top: 1px solid var(--line);
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 24px;
+  .fleuron {
+    text-align: center;
+    color: var(--ribbon-dim);
+    font-size: 20px;
+    margin: 28px 0;
+    letter-spacing: 0.3em;
   }
 
-  .entry:first-child { border-top: none; padding-top: 0; }
-
-  .entry .name {
-    font-family: "Archivo", sans-serif;
-    font-weight: 700;
-    font-size: 19px;
+  .epigraph {
+    max-width: 46ch;
+    margin: 0 auto;
+    text-align: left;
+    border-left: 2px solid var(--rule);
+    padding-left: 20px;
+    font-style: italic;
+    color: var(--ink-dim);
+    font-size: 17px;
   }
 
-  .entry .name a { text-decoration: none; }
-  .entry .name a:hover { color: var(--accent); }
+  .titlepage .contact {
+    margin-top: 36px;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.03em;
+    font-size: 15px;
+  }
 
-  .entry .meta {
+  .titlepage .contact a { margin: 0 10px; }
+
+  .toc { margin-top: 48px; }
+
+  .toc .caption {
+    text-align: center;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.08em;
+    color: var(--ink-dim);
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .toc li + li { margin-top: 10px; }
+
+  .toc a {
+    display: flex;
+    align-items: baseline;
+    text-decoration: none;
+    font-size: 17px;
+  }
+
+  .toc .t { white-space: nowrap; }
+
+  .toc .dots {
+    flex: 1;
+    border-bottom: 1px dotted var(--rule);
+    margin: 0 8px;
+    transform: translateY(-5px);
+  }
+
+  .toc .num {
+    font-style: italic;
+    color: var(--ribbon-dim);
+    font-size: 15px;
+  }
+
+  .chapter {
+    padding-top: 54px;
+    margin-top: 54px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .chapter:first-of-type { padding-top: 0; margin-top: 0; border-top: none; }
+
+  .chapter-head { margin-bottom: 32px; }
+
+  .chapter-no {
     display: block;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-    color: var(--text-dim);
-    margin-top: 8px;
+    font-style: italic;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
+    color: var(--ribbon-dim);
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .chapter-head h2 {
+    font-size: clamp(26px, 4.5vw, 33px);
+    font-weight: 700;
+  }
+
+  .chapter-head .rule {
+    margin-top: 16px;
+    height: 5px;
+    border-top: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .chapter-head .rule::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 0;
+    right: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .chapter p {
+    max-width: 62ch;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .chapter p + p { margin-top: 16px; }
+
+  #about p:first-of-type::first-letter {
+    float: left;
+    font-family: "Fraunces", serif;
+    font-weight: 700;
+    font-size: 4.4em;
+    line-height: 0.82;
+    padding: 4px 10px 0 0;
+    color: var(--ribbon);
+  }
+
+  .entry + .entry {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .entry h3 {
+    font-size: 21px;
+    font-weight: 600;
+  }
+
+  .entry .org {
+    margin-top: 5px;
+    font-style: italic;
+    color: var(--ink-dim);
+    font-size: 15.5px;
   }
 
   .entry .desc {
-    color: var(--text-dim);
-    font-size: 15.5px;
-    max-width: 56ch;
-  }
-
-  .entry .stack {
     margin-top: 12px;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12.5px;
-    color: var(--accent-dim);
-  }
-
-  .entry .stack span:not(:last-child)::after {
-    content: " / ";
-    color: var(--line);
-  }
-
-  @media (max-width: 600px) {
-    .entry {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-  }
-
-  .pub {
-    padding: 20px 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .pub:first-child { border-top: none; padding-top: 0; }
-
-  .pub .ptitle {
-    font-family: "Archivo", sans-serif;
-    font-weight: 700;
     font-size: 17px;
   }
 
-  .pub .pvenue {
-    color: var(--text-dim);
-    font-size: 14px;
-    margin-top: 6px;
-  }
-
-  .skillrow {
-    display: grid;
-    grid-template-columns: 170px 1fr;
-    gap: 16px;
-    padding: 14px 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .skillrow:first-child { border-top: none; padding-top: 0; }
-
-  .skillrow .label {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 13px;
-    color: var(--text-dim);
-  }
-
-  .skillrow .value {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 13.5px;
-    color: var(--accent-dim);
-    line-height: 1.7;
-  }
-
-  .skillrow .value span:not(:last-child)::after {
-    content: " / ";
-    color: var(--line);
-  }
-
-  @media (max-width: 600px) {
-    .skillrow {
-      grid-template-columns: 1fr;
-      gap: 6px;
-    }
-  }
-
-  #certs p {
+  .entry .stack {
+    margin-top: 10px;
+    font-style: italic;
+    color: var(--ribbon-dim);
+    font-size: 15.5px;
     max-width: 62ch;
-    color: var(--text-dim);
+  }
+
+  .pub + .pub { margin-top: 26px; }
+
+  .pub .ptitle {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 19px;
+  }
+
+  .pub .pvenue {
+    margin-top: 5px;
+    font-style: italic;
+    color: var(--ink-dim);
     font-size: 15.5px;
   }
 
+  .skillline + .skillline { margin-top: 14px; }
+
+  .skillline .cat {
+    font-weight: 700;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.02em;
+  }
+
+  .skillline .cat::after { content: " — "; }
+
+  .skillline .items {
+    font-style: italic;
+    color: var(--ink-dim);
+  }
+
   .edu .when {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 13px;
-    color: var(--accent);
+    font-style: italic;
+    color: var(--ribbon-dim);
+    font-size: 15px;
   }
 
   .edu .what {
-    margin-top: 10px;
-    font-size: 18px;
+    margin-top: 8px;
+    font-size: 19px;
     font-weight: 600;
-    font-family: "Archivo", sans-serif;
+    font-family: "Fraunces", serif;
   }
 
   .edu .where {
     margin-top: 4px;
-    color: var(--text-dim);
+    color: var(--ink-dim);
+    font-style: italic;
   }
 
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 44px 0 56px;
+  .colophon {
+    margin-top: 54px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    font-size: 14.5px;
+    color: var(--ink-dim);
+    font-style: italic;
   }
 
-  footer h2 {
-    font-size: clamp(28px, 5vw, 38px);
+  .colophon .links {
+    margin-top: 10px;
+    font-style: normal;
+    font-variant-caps: small-caps;
   }
 
-  footer .contact-links {
-    margin-top: 22px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 28px;
-  }
+  .colophon .links a { margin: 0 8px; }
 
-  footer .contact-links a {
-    font-size: 16px;
-    font-weight: 500;
-  }
-
-  footer .foot-note {
-    margin-top: 40px;
-    color: var(--text-dim);
-    font-size: 13px;
-    font-family: "IBM Plex Mono", monospace;
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
   }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="mark">Jaiharshan</div>
-  <nav>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+<div class="page">
 
-<div class="wrap">
-  <svg class="signal" viewBox="0 0 700 48" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 24 L60 24 L72 6 L84 42 L96 24 L160 24 L172 10 L184 38 L196 24 L700 24" />
-  </svg>
-
-  <section class="hero" style="border-top:none; padding-top:20px;">
-    <h1>Jaiharshan</h1>
-    <div class="role">B.Tech AI &amp; Data Science · Panimalar Engineering College, Chennai</div>
-    <p class="lede">I build and break security systems — a continuous-authentication engine for banking logins, a self-healing SOC trained on live intrusion data, and real penetration tests for clients across mobile and web apps.</p>
-    <div class="links">
-      <a href="https://github.com/Jaiharshan" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://linkedin.com/in/jai-harshan-ba53b8291" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="mailto:jaiharshanwork@gmail.com">Email</a>
+  <section class="titlepage">
+    <h1 class="name">Jaiharshan</h1>
+    <div class="subtitle">B.Tech, Artificial Intelligence &amp; Data Science · Panimalar Engineering College, Chennai</div>
+    <div class="fleuron">⁂</div>
+    <p class="epigraph">I build and break security systems — a continuous-authentication engine for banking logins, a self-healing SOC trained on live intrusion data, and real penetration tests for clients across mobile and web apps.</p>
+    <div class="contact">
+      <a href="https://github.com/Jaiharshan" target="_blank" rel="noopener">GitHub</a>·<a href="https://www.linkedin.com/in/jai-harshan/" target="_blank" rel="noopener">LinkedIn</a>·<a href="mailto:jaiharshanwork@gmail.com">Email</a>
     </div>
-  </section>
-</div>
 
-<section id="about">
-  <div class="wrap">
-    <h2>About</h2>
+    <nav class="toc">
+      <div class="caption">Contents</div>
+      <ol>
+        <li><a href="#about"><span class="t">About</span><span class="dots"></span><span class="num">I</span></a></li>
+        <li><a href="#experience"><span class="t">Experience</span><span class="dots"></span><span class="num">II</span></a></li>
+        <li><a href="#projects"><span class="t">Projects</span><span class="dots"></span><span class="num">III</span></a></li>
+        <li><a href="#research"><span class="t">Research &amp; Publications</span><span class="dots"></span><span class="num">IV</span></a></li>
+        <li><a href="#skills"><span class="t">Skills</span><span class="dots"></span><span class="num">V</span></a></li>
+        <li><a href="#certs"><span class="t">Certifications</span><span class="dots"></span><span class="num">VI</span></a></li>
+        <li><a href="#education"><span class="t">Education</span><span class="dots"></span><span class="num">VII</span></a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <section id="about" class="chapter">
+    <div class="chapter-head">
+      <span class="chapter-no">Chapter I</span>
+      <h2>About</h2>
+      <div class="rule"></div>
+    </div>
     <p>Final-year AI &amp; Data Science student with two completed internships — penetration testing for a Malaysia-based security firm, and full-stack development for an Indian software consultancy — plus two IEEE-presented research papers and a final-year project in banking security.</p>
     <p>Core languages are Python, Java, and JavaScript, with a security toolkit spanning Burp Suite, Nmap, Metasploit, and mobile-app analysis tools like MobSF and Frida. Long-term, aiming toward a PhD.</p>
-  </div>
-</section>
+  </section>
 
-<section id="experience">
-  <div class="wrap">
-    <h2>Experience</h2>
-
-    <div class="entry">
-      <div>
-        <div class="name">Cybersecurity Intern</div>
-        <span class="meta">Cybertronium SDN BHD · Shah Alam, Malaysia · Mar 2026</span>
-      </div>
-      <div>
-        <div class="desc">Ran OSINT investigations and penetration tests across mobile and web applications, feeding findings into live client risk assessments. Completed five days of formal training and earned Cybertronium's internal Certified Penetration Tester credential.</div>
-        <div class="stack"><span>OSINT</span><span>Penetration Testing</span><span>Threat Modeling</span></div>
-      </div>
+  <section id="experience" class="chapter">
+    <div class="chapter-head">
+      <span class="chapter-no">Chapter II</span>
+      <h2>Experience</h2>
+      <div class="rule"></div>
     </div>
 
-    <div class="entry">
-      <div>
-        <div class="name">Web Application Development Intern</div>
-        <span class="meta">Tek Pyramid · Bengaluru · Feb–Apr 2025</span>
-      </div>
-      <div>
-        <div class="desc">Built responsive front-end features backed by Firebase for authentication and data storage. Took features through deployment and testing, debugging issues and following version-control workflows alongside the dev team.</div>
-        <div class="stack"><span>React.js</span><span>Firebase</span><span>HTML5/CSS3</span></div>
-      </div>
+    <article class="entry">
+      <h3>Cybersecurity Intern</h3>
+      <div class="org">Cybertronium SDN BHD, Shah Alam, Malaysia — March 2026</div>
+      <p class="desc">Ran OSINT investigations and penetration tests across mobile and web applications, feeding findings into live client risk assessments. Completed five days of formal training and earned Cybertronium's internal Certified Penetration Tester credential.</p>
+      <p class="stack">In OSINT, penetration testing, and threat modeling.</p>
+    </article>
+
+    <article class="entry">
+      <h3>Web Application Development Intern</h3>
+      <div class="org">Tek Pyramid, Bengaluru — February–April 2025</div>
+      <p class="desc">Built responsive front-end features backed by Firebase for authentication and data storage. Took features through deployment and testing, debugging issues and following version-control workflows alongside the dev team.</p>
+      <p class="stack">With React.js, Firebase, and HTML5/CSS3.</p>
+    </article>
+  </section>
+
+  <section id="projects" class="chapter">
+    <div class="chapter-head">
+      <span class="chapter-no">Chapter III</span>
+      <h2>Projects</h2>
+      <div class="rule"></div>
     </div>
 
-  </div>
-</section>
+    <article class="entry">
+      <h3>TrustGuard</h3>
+      <p class="desc">Leading a 3-person team building a continuous session-risk scoring engine for banking login security — explainable and real-time, delivered across a 7th-semester Phase 1 and an 8th-semester full build. Final-year major project.</p>
+      <p class="stack">In Java and Python.</p>
+    </article>
 
-<section id="projects">
-  <div class="wrap">
-    <h2>Projects</h2>
+    <article class="entry">
+      <h3><a href="https://github.com/Jaiharshan/AI-Powered-Self-Healing-SOC" target="_blank" rel="noopener">Self-Healing SOC</a></h3>
+      <p class="desc">Trained a Random Forest classifier on the CICIDS2017 intrusion-detection dataset to automatically flag and respond to network threats in a self-healing SOC prototype.</p>
+      <p class="stack">With Python, Flask, and scikit-learn.</p>
+    </article>
 
-    <div class="entry">
-      <div>
-        <div class="name">TrustGuard</div>
-      </div>
-      <div>
-        <div class="desc">Leading a 3-person team building a continuous session-risk scoring engine for banking login security — explainable and real-time, delivered across a 7th-semester Phase 1 and an 8th-semester full build. Final-year major project.</div>
-        <div class="stack"><span>Java</span><span>Python</span></div>
-      </div>
+    <article class="entry">
+      <h3><a href="https://github.com/Jaiharshan/android-tv-cctv-overlay" target="_blank" rel="noopener">CamFloat</a></h3>
+      <p class="desc">An always-on-top rounded camera window for Android TV — keep an RTSP/CCTV stream in view while watching anything else.</p>
+      <p class="stack">In Java, for Android TV, with ExoPlayer.</p>
+    </article>
+  </section>
+
+  <section id="research" class="chapter">
+    <div class="chapter-head">
+      <span class="chapter-no">Chapter IV</span>
+      <h2>Research &amp; Publications</h2>
+      <div class="rule"></div>
     </div>
-
-    <div class="entry">
-      <div>
-        <div class="name"><a href="https://github.com/Jaiharshan/AI-Powered-Self-Healing-SOC" target="_blank" rel="noopener">Self-Healing SOC</a></div>
-      </div>
-      <div>
-        <div class="desc">Trained a Random Forest classifier on the CICIDS2017 intrusion-detection dataset to automatically flag and respond to network threats in a self-healing SOC prototype.</div>
-        <div class="stack"><span>Python</span><span>Flask</span><span>Scikit-learn</span></div>
-      </div>
-    </div>
-
-    <div class="entry">
-      <div>
-        <div class="name"><a href="https://github.com/Jaiharshan/android-tv-cctv-overlay" target="_blank" rel="noopener">CamFloat</a></div>
-      </div>
-      <div>
-        <div class="desc">An always-on-top rounded camera window for Android TV — keep an RTSP/CCTV stream in view while watching anything else.</div>
-        <div class="stack"><span>Java</span><span>Android TV</span><span>ExoPlayer</span></div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section id="research">
-  <div class="wrap">
-    <h2>Research &amp; Publications</h2>
 
     <div class="pub">
       <div class="ptitle">Road Damage Classification using Deep Learning</div>
@@ -435,67 +443,62 @@
       <div class="ptitle">Leaf Disease Segmentation using ReLU-Activated U-Net</div>
       <div class="pvenue">Presented at an IEEE conference.</div>
     </div>
+  </section>
 
-  </div>
-</section>
+  <section id="skills" class="chapter">
+    <div class="chapter-head">
+      <span class="chapter-no">Chapter V</span>
+      <h2>Skills</h2>
+      <div class="rule"></div>
+    </div>
 
-<section id="skills">
-  <div class="wrap">
-    <h2>Skills</h2>
+    <div class="skillline">
+      <span class="cat">Languages</span><span class="items">Python, Java, JavaScript, and C.</span>
+    </div>
+    <div class="skillline">
+      <span class="cat">Security tools</span><span class="items">Burp Suite, Nmap, OWASP ZAP, SQLMap, Metasploit, Wireshark, Gobuster, Hydra, MobSF, ADB, Frida, and APKTool.</span>
+    </div>
+    <div class="skillline">
+      <span class="cat">Security domains</span><span class="items">Penetration testing, OSINT, mobile application security, threat modeling, and vulnerability assessment.</span>
+    </div>
+    <div class="skillline">
+      <span class="cat">Web &amp; cloud</span><span class="items">React.js, Firebase, HTML5/CSS3, Oracle Cloud Infrastructure, and FastAPI.</span>
+    </div>
+    <div class="skillline">
+      <span class="cat">Operating systems</span><span class="items">Linux (Kali, Ubuntu), Windows, and macOS.</span>
+    </div>
+  </section>
 
-    <div class="skillrow">
-      <div class="label">Languages</div>
-      <div class="value"><span>Python</span><span>Java</span><span>JavaScript</span><span>C</span></div>
+  <section id="certs" class="chapter">
+    <div class="chapter-head">
+      <span class="chapter-no">Chapter VI</span>
+      <h2>Certifications</h2>
+      <div class="rule"></div>
     </div>
-    <div class="skillrow">
-      <div class="label">Security tools</div>
-      <div class="value"><span>Burp Suite</span><span>Nmap</span><span>OWASP ZAP</span><span>SQLMap</span><span>Metasploit</span><span>Wireshark</span><span>Gobuster</span><span>Hydra</span><span>MobSF</span><span>ADB</span><span>Frida</span><span>APKTool</span></div>
-    </div>
-    <div class="skillrow">
-      <div class="label">Security domains</div>
-      <div class="value"><span>Penetration Testing</span><span>OSINT</span><span>Mobile App Security</span><span>Threat Modeling</span><span>Vulnerability Assessment</span></div>
-    </div>
-    <div class="skillrow">
-      <div class="label">Web &amp; cloud</div>
-      <div class="value"><span>React.js</span><span>Firebase</span><span>HTML5/CSS3</span><span>Oracle Cloud Infrastructure</span><span>FastAPI</span></div>
-    </div>
-    <div class="skillrow">
-      <div class="label">Operating systems</div>
-      <div class="value"><span>Linux (Kali, Ubuntu)</span><span>Windows</span><span>macOS</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="certs">
-  <div class="wrap">
-    <h2>Certifications</h2>
     <p>Oracle Cloud Infrastructure — Data Science Professional, AI Foundations Associate, and Generative AI Professional. Certified Penetration Tester (Cybertronium). ServiceNow Micro-Certification.</p>
-  </div>
-</section>
+  </section>
 
-<section id="education">
-  <div class="wrap">
-    <h2>Education</h2>
+  <section id="education" class="chapter">
+    <div class="chapter-head">
+      <span class="chapter-no">Chapter VII</span>
+      <h2>Education</h2>
+      <div class="rule"></div>
+    </div>
     <div class="edu">
       <div class="when">2023 — 2027</div>
       <div class="what">B.Tech, Artificial Intelligence &amp; Data Science</div>
       <div class="where">Panimalar Engineering College, Chennai</div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer id="contact">
-  <div class="wrap">
-    <h2>Let's talk.</h2>
-    <div class="contact-links">
-      <a href="mailto:jaiharshanwork@gmail.com">jaiharshanwork@gmail.com</a>
-      <a href="https://github.com/Jaiharshan" target="_blank" rel="noopener">github.com/Jaiharshan</a>
-      <a href="https://linkedin.com/in/jai-harshan-ba53b8291" target="_blank" rel="noopener">LinkedIn</a>
-      <span style="color:var(--text-dim)">Chennai, India</span>
+  <footer class="colophon">
+    <div>Set in Fraunces &amp; Source Serif 4. Published with GitHub Pages.</div>
+    <div class="links">
+      <a href="mailto:jaiharshanwork@gmail.com">jaiharshanwork@gmail.com</a>·<a href="https://github.com/Jaiharshan" target="_blank" rel="noopener">GitHub</a>·<a href="https://www.linkedin.com/in/jai-harshan/" target="_blank" rel="noopener">LinkedIn</a>·Chennai, India
     </div>
-    <div class="foot-note">Built with GitHub Pages.</div>
-  </div>
-</footer>
+  </footer>
+
+</div>
 
 </body>
 </html>
